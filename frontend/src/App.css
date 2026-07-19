@@ -1,0 +1,89 @@
+.app-shell {
+  background: radial-gradient(ellipse at top, #1b1f3b 0%, #0b0d1e 55%, #05060f 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Starfield layers - small twinkling dots at different depths */
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  z-index: 0;
+}
+
+.app-shell::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #ffffff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 120px 80px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 200px 150px, #c7d2ff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 300px 40px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 400px 200px, #c7d2ff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 500px 100px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 80px 250px, #ffffff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 250px 300px, #c7d2ff 100%, transparent);
+  background-size: 550px 350px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+  opacity: 0.8;
+}
+
+.app-shell::after {
+  background-image:
+    radial-gradient(1px 1px at 50px 60px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 160px 20px, #a5b4fc 100%, transparent),
+    radial-gradient(1.5px 1.5px at 260px 180px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 340px 90px, #ffffff 100%, transparent),
+    radial-gradient(1px 1px at 420px 260px, #a5b4fc 100%, transparent),
+    radial-gradient(1.5px 1.5px at 480px 40px, #ffffff 100%, transparent);
+  background-size: 500px 400px;
+  animation: twinkle 7s ease-in-out infinite alternate-reverse;
+  opacity: 0.5;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+  100% { opacity: 0.4; }
+}
+
+.app-header,
+.toolbar-container,
+.canvas-wrapper,
+.action-bar {
+  position: relative;
+  z-index: 1;
+}
+
+.app-header {
+  padding: 24px 24px 0 24px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: 0.3px;
+  text-shadow: 0 0 20px rgba(139, 155, 255, 0.5);
+}
+
+.canvas-wrapper {
+  width: 100vw;
+  height: 68vh;
+  margin-top: 8px;
+}
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 0;
+}

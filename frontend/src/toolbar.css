@@ -1,0 +1,9 @@
+.toolbar-container {
+  padding: 16px 24px;
+}
+
+.toolbar-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

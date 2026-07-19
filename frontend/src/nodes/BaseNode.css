@@ -1,0 +1,100 @@
+.base-node {
+  background: rgba(24, 27, 51, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(139, 155, 255, 0.25);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(139, 155, 255, 0.05) inset;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: #e6e8f5;
+  position: relative;
+  padding-bottom: 12px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.base-node:hover {
+  border-color: rgba(139, 155, 255, 0.55);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(99, 102, 241, 0.25);
+  transform: translateY(-2px);
+}
+
+.base-node-header {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 14px;
+  border-radius: 14px 14px 0 0;
+  letter-spacing: 0.3px;
+}
+
+.base-node-body {
+  padding: 12px 14px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.base-node-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.base-node-field-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #a5adcf;
+}
+
+.base-node-field input[type='text'],
+.base-node-field select,
+.base-node-field textarea {
+  border: 1px solid rgba(139, 155, 255, 0.2);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  background: rgba(11, 13, 30, 0.6);
+  color: #e6e8f5;
+}
+
+.base-node-field input[type='text']::placeholder {
+  color: #6b7398;
+}
+
+.base-node-field input[type='text']:focus,
+.base-node-field select:focus,
+.base-node-field textarea:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.base-node-field select option {
+  background: #181b33;
+  color: #e6e8f5;
+}
+
+.base-node-field textarea {
+  resize: vertical;
+}
+
+.base-node-description {
+  font-size: 12px;
+  color: #a5adcf;
+  margin: 0;
+}
+
+.base-node-handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: #8b5cf6 !important;
+  border: 2px solid #0b0d1e !important;
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.8);
+}
