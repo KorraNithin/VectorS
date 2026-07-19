@@ -18,7 +18,9 @@ export const SubmitButton = () => {
       const formData = new FormData();
       formData.append('pipeline', JSON.stringify({ nodes, edges }));
 
-      const response = await fetch('http://localhost:8000/pipelines/parse', {
+      const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+// ...
+const response = await fetch(`${API_URL}/pipelines/parse`, {
         method: 'POST',
         body: formData,
       });
